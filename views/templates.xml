@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="employee_selection_product_view" inherit_id="website_sale.product" name="Employee Selection on Product Page">
+        <xpath expr="//div[@id='add_to_cart_wrap']" position="after">
+            <t t-if="product.employee_ids">
+                <div class="mb-3">
+                    <label for="employee_select" class="form-label">Select Employee</label>
+                    <select name="employee_id" id="employee_select" class="form-select">
+                        <option value="" disabled="disabled" t-att-selected="not selected_employee_id">Choose…</option>
+                        <t t-foreach="product.employee_ids" t-as="employee">
+                            <option t-att-value="employee.id"
+                                    t-att-selected="employee.id == selected_employee_id">
+                                <t t-esc="employee.name"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>
